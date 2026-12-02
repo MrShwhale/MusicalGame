@@ -28,6 +28,14 @@ In the repository's GitHub settings, open **Pages** and set **Source** to **GitH
 3. API-based generation
 4. Sound-based mode
 5. Character mode
+6. Automatic word replacement ("'bout" to "about", etc.) 
+7. Streaks
+8. Better song addition
+9. Vim-like navigation
+
+## Improvements you dropped
+"Word ladders"
+Marking songs as "probably" or "probably not"
 
 ## Banners to add
 Hazbin 1
@@ -36,5 +44,3 @@ Spongebob
 Helluva 1
 Helluva 2
 Showman
-
-CHECK YOUR NOTES AGAIN

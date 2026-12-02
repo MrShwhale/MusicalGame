@@ -366,8 +366,9 @@ function updateSettings() {
   let lengths = [];
   for (const child of document.getElementById("album-settings").children) {
     if (child.firstChild.checked) {
+      // This manual indexing *might* be terrible
       albums.push(child.children[1].innerHTML);
-      lengths.push(child.children[2].value);
+      lengths.push(child.children[3].value);
     }
   }
 
@@ -424,6 +425,33 @@ function printSettings() {
 
     const wordCount = document.createElement("input");
     wordCount.setAttribute("type", "number");
+    wordCount.setAttribute("min", "1");
+    wordCount.setAttribute("step", "1");
+
+    const upButton = document.createElement("button");
+    upButton.setAttribute("type", "button");
+    upButton.setAttribute("aria-label", `Increase ${album} starting words`);
+    upButton.setAttribute("title", "Increase starting words");
+    upButton.classList.add("changeCount");
+
+    const downButton = document.createElement("button");
+    downButton.setAttribute("type", "button");
+    downButton.setAttribute("aria-label", `Decrease ${album} starting words`);
+    downButton.setAttribute("title", "Decrease starting words");
+    downButton.classList.add("changeCount");
+    downButton.classList.add("flipped");
+
+    upButton.addEventListener("click", () => {
+      wordCount.value = Math.max(1, Number(wordCount.value || 0) + 1);
+      enable.checked = true;
+    });
+    downButton.addEventListener("click", () => {
+      wordCount.value = Math.max(0, Number(wordCount.value || 1) - 1);
+      if (wordCount.value <= 0) {
+        enable.checked = false;
+        wordCount.value = "";
+      }
+    });
 
     if (album in namesToNumbers) {
       enable.checked = true;
@@ -432,7 +460,9 @@ function printSettings() {
 
     holder.appendChild(enable);
     holder.appendChild(title);
+    holder.appendChild(upButton);
     holder.appendChild(wordCount);
+    holder.appendChild(downButton);
 
     container.appendChild(holder);
   }
