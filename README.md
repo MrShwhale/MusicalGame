@@ -23,7 +23,7 @@ The site is deployed automatically by `.github/workflows/pages.yml` whenever cha
 In the repository's GitHub settings, open **Pages** and set **Source** to **GitHub Actions**. The workflow publishes `public/` together with `albums/`, so the browser can load the lyric files at runtime.
 
 # Improvements
-1. Restyle
+1. Restyle (colors should adapt depending on the musical which is chosen)
 2. Timed mode
 3. API-based generation
 4. Sound-based mode
@@ -38,8 +38,6 @@ In the repository's GitHub settings, open **Pages** and set **Source** to **GitH
 Marking songs as "probably" or "probably not"
 
 ## Banners to add
-Hazbin 1
-Hazbin 2
 Spongebob
 Helluva 1
 Helluva 2

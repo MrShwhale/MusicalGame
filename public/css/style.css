@@ -120,7 +120,6 @@ body {
     margin: 0.5em 0;
     padding: 0;
     width: 2em;
-    height: 2em;
     background-color: var(--accent);
     background-image: url(../assets/up.png);
     background-size: contain;
@@ -210,7 +209,7 @@ main {
     display: flex;
     flex-direction: column;
     aspect-ratio: 4 / 1;
-    width: 40vw;
+    width: 50vw;
     overflow: hidden;
 }
 
@@ -228,7 +227,8 @@ main {
     margin-top: 5%;
     border: solid rgb(127, 127, 127) 2px;
     padding: 1em;
-    width: 40vw;
+    width: 50vw;
+    box-sizing: border-box;
     background-color: var(--surface);
     font-size: 30px;
     font-family: "Hack", monospace;
@@ -245,16 +245,11 @@ main {
     margin-left: 0;
     box-sizing: border-box;
     border: solid var(--alt) var(--standard-border);
-    border-radius: 20px 20px 0px 0px;
     padding: 5px;
     width: 100%;
     background-color: var(--surface);
     font-size: calc(2 * var(--bubble-font-size));
     text-align: center;
-}
-
-.song-bank.flat-top {
-    border-radius: 0 0 20px 20px;
 }
 
 .song-bank {
@@ -263,7 +258,6 @@ main {
     justify-content: center;
     box-sizing: border-box;
     border: solid var(--alt) var(--standard-border);
-    border-radius: 20px;
     padding: 20px;
     width: 100%;
     background-color: var(--surface);
