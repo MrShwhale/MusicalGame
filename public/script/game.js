@@ -515,12 +515,22 @@ function setUpButtons() {
   });
 }
 
+// Add event listeners to keys which need it
+function setUpKeys() {
+  document.addEventListener("keydown", (e) => {
+    if (e.code == "Return" || e.code == "Enter") {
+      updateSettings();
+    }
+  });
+}
+
 async function startGame() {
   try {
     albums = await loadAlbums();
     albumOptions = Object.keys(albums);
     setDefaults();
     setUpButtons();
+    setUpKeys();
   } catch (error) {
     console.error(error);
     document.getElementById("musical-text").textContent =
