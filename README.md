@@ -42,9 +42,4 @@ In the repository's GitHub settings, open **Pages** and set **Source** to **GitH
 Marking songs as "probably" or "probably not"
 
 # Improvements for style
-- Change inc/dec icons to google material ones
-- Change background color of empty musical number selectors
-- Add dark mode (in top right)
-- Single stats/settings reveal in top right
-- Sticky header? If you add setting stuff to it
-- Fix buttons not having any proper coloring
+- Add dark mode (in top right) YOU TRIED THIS WITH THE MATUGEN DARK COLORS AND IT WAS TERRIBLE

@@ -602,6 +602,15 @@ function setDefaults() {
 
 // Add event listeners to buttons which need it
 function setUpButtons() {
+  const sidebarToggle = document.getElementById("toggle-sidebars");
+  sidebarToggle.addEventListener("click", () => {
+    const hidden = document
+      .querySelector(".page-content")
+      .classList.toggle("sidebars-hidden");
+    sidebarToggle.setAttribute("aria-pressed", String(hidden));
+    sidebarToggle.textContent = hidden ? "Show panels" : "Hide panels";
+  });
+
   document.getElementById("reset-settings").addEventListener("click", () => {
     printSettings();
   });
