@@ -306,10 +306,17 @@ function setAlbums(names, lengths) {
   stats = Array(values.length)
     .fill()
     .map(() => Array(2).fill(0));
-  console.log(albumsInRotation);
   generateUniques();
   pickNewLine();
   printSettings();
+  updateTheme();
+}
+
+function updateTheme() {
+  // For now, just use the first one
+  let name = `${albumsInRotation[0].name.replace(/\W/g, "")}_header.css`
+  console.log(name);
+  document.getElementById("var-sheet").href = `css/${name}`;
 }
 
 // Reads a shared game configuration from the URL, if one is present

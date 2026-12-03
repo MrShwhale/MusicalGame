@@ -5,14 +5,6 @@
     --bubble-font-size: 14px;
 
     --hide-panel-length: 500ms;
-
-    --titlebar: rgb(102, 97, 117);
-    --accent: rgb(217, 215, 215);
-    --background: rgb(254, 250, 241);
-    --surface: rgb(205, 208, 217);
-    --alt: rgb(111, 112, 115);
-    --bubble-text: rgb(221, 211, 235);
-    --text: rgb(77, 79, 103);
 }
 
 body {
@@ -21,8 +13,8 @@ body {
     overflow-x: hidden;
     margin: 0;
     min-height: 100vh;
-    background-color: var(--background);
-    color: var(--text);
+    background-color: var(--background-light);
+    color: var(--on_background-light);
     font-family: "Baskervville", serif;
 }
 
@@ -32,8 +24,8 @@ body {
     margin: 0;
     width: 100%;
     height: 5em;
-    background-color: var(--titlebar);
-    color: var(--accent);
+    background-color: var(--primary-light);
+    color: var(--on_primary-light);
 }
 
 .titlebar a {
@@ -60,9 +52,9 @@ body {
 
 #stats-panel {
     flex: 1;
-    border-right: solid black 2px;
+    border-right: solid var(--outline-light) 2px;
     padding: 1em;
-    background-color: var(--accent);
+    background-color: var(--surface_container-light);
     text-align: center;
 }
 
@@ -75,8 +67,8 @@ body {
     flex: 1;
     transition: transform var(--hide-panel-length) ease-out;
     padding: 1em;
-    border-left: solid black 2px;
-    background-color: var(--accent);
+    border-left: solid var(--outline-light) 2px;
+    background-color: var(--surface_container-light);
 }
 
 #settings-panel.hidden {
@@ -109,7 +101,7 @@ body {
     width: 2em;
     text-align: center;
     margin: 0.5em 0;
-    border-color: black;
+    border-color: var(--outline-light);
     border-style: solid;
     border-width: 1px 0px;
     border-radius: 0;
@@ -120,12 +112,12 @@ body {
     margin: 0.5em 0;
     padding: 0;
     width: 2em;
-    background-color: var(--accent);
+    background-color: var(--surface_container-light);
     background-image: url(../assets/up.png);
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    border-color: black;
+    border-color: var(--outline-light);
     border-style: solid;
     border-width: 1px 0px 1px 1px;
 }
@@ -170,7 +162,7 @@ input[type=number] {
     top: 50%;
     left: calc(-1 * var(--width));
     box-sizing: border-box;
-    border: var(--standard-border) solid black;
+    border: var(--standard-border) solid var(--outline-light);
     border-right-style: none;
     border-radius: 5px 0 0 5px;
     padding: var(--padding);
@@ -202,7 +194,7 @@ main {
     align-items: center;
     flex-direction: column;
     padding: 3em;
-    background-color: var(--background);
+    background-color: var(--background-light);
 }
 
 #musical-banner {
@@ -220,19 +212,18 @@ main {
     height: 100%;
     object-fit: cover;
     object-position: 50% 50%;
-    filter: grayscale(60%);
 }
 
 #musical-text {
     margin-top: 5%;
-    border: solid rgb(127, 127, 127) 2px;
+    border: solid var(--outline-light) 2px;
     padding: 1em;
     width: 50vw;
     box-sizing: border-box;
-    background-color: var(--surface);
+    background-color: var(--surface_container-light);
     font-size: 30px;
     font-family: "Hack", monospace;
-    color: var(--text);
+    color: var(--on_surface-light);
 } 
 
 #musical-holder {
@@ -244,10 +235,10 @@ main {
     margin-bottom: calc(-1 * var(--standard-border));
     margin-left: 0;
     box-sizing: border-box;
-    border: solid var(--alt) var(--standard-border);
+    border: solid var(--outline-light) var(--standard-border);
     padding: 5px;
     width: 100%;
-    background-color: var(--surface);
+    background-color: var(--surface_container-light);
     font-size: calc(2 * var(--bubble-font-size));
     text-align: center;
 }
@@ -257,10 +248,10 @@ main {
     flex-wrap: wrap;
     justify-content: center;
     box-sizing: border-box;
-    border: solid var(--alt) var(--standard-border);
+    border: solid var(--outline-light) var(--standard-border);
     padding: 20px;
     width: 100%;
-    background-color: var(--surface);
+    background-color: var(--surface_container-light);
 }
 
 .song-bank button {
@@ -272,11 +263,11 @@ main {
     border: 0;
     border-radius: 10px;
     padding: 0.5em;
-    background-color: var(--alt);
+    background-color: var(--secondary-light);
     font-size: var(--bubble-font-size);
     font-weight: bold;
     text-align: center;
-    color: var(--bubble-text);
+    color: var(--on_secondary-light);
 }
 
 .song-bank button:hover {
@@ -290,7 +281,7 @@ footer {
     padding: 0.25em;
     font-size: 18px;
     text-align: center;
-    color: black;
+    color: var(--on_background-light);
 }
 
 footer a {

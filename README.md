@@ -16,6 +16,7 @@ Character names should be on lines formatted as such`[<name>]`.
 2. Add the user-facing title and lyrics filename to `albumSources` in `public/script/albums.js`.
 3. The site fetches and parses the lyric files in the browser when it is opened.
 4. Add the musical header to `public/assets`. It should be named as it appears in `albumSources`, with any non-word characters (\W) being removed.
+5. Run `./matugen_css <image file>`. Make any adjustments you feel you need to.
 
 # GitHub Pages
 The site is deployed automatically by `.github/workflows/pages.yml` whenever changes are pushed to `main`.
@@ -36,9 +37,3 @@ In the repository's GitHub settings, open **Pages** and set **Source** to **GitH
 ## Improvements you dropped
 "Word ladders"
 Marking songs as "probably" or "probably not"
-
-## Banners to add
-Spongebob
-Helluva 1
-Helluva 2
-Showman

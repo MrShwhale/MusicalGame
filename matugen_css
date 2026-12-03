@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+  printf 'Usage: %s IMAGE\n' "$0" >&2
+  exit 2
+fi
+
+input=$1
+if [[ ! -f $input ]]; then
+  printf 'File not found: %s\n' "$input" >&2
+  exit 1
+fi
+
+output="${input%.*}.css"
+matugen_output=$(matugen image "$input" --dry-run --show-colors)
+
+temporary_output=$(mktemp "${output}.tmp.XXXXXX")
+trap 'rm -f "$temporary_output"' EXIT
+
+{
+  printf ':root {\n'
+  awk -F '│' '
+    function trim(value) {
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", value)
+      return value
+    }
+
+    function color(value) {
+      sub(/.*#/, "#", value)
+      sub(/[^#0-9A-Fa-f].*/, "", value)
+      return value
+    }
+
+    {
+      name = trim($2)
+      light = color($3)
+      dark = color($5)
+
+      if (name != "" && light ~ /^#[0-9A-Fa-f]{6}$/ && dark ~ /^#[0-9A-Fa-f]{6}$/ && !seen[name]++) {
+        printf "  --%s-light: %s;\n", name, light
+        printf "  --%s-dark: %s;\n", name, dark
+      }
+    }
+  ' <<< "$matugen_output"
+  printf '}\n'
+} > "$temporary_output"
+
+mv "$temporary_output" "$output"
+trap - EXIT
+printf 'Wrote %s\n' "$output"
+mv "$output" "public/css"
