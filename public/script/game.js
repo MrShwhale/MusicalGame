@@ -617,10 +617,6 @@ function setUpButtons() {
   document.getElementById("apply-settings").addEventListener("click", () => {
     updateSettings();
   });
-
-  document.getElementById("hide-settings").addEventListener("click", () => {
-    document.getElementById("settings-panel").classList.toggle("hidden");
-  });
 }
 
 // Add event listeners to keys which need it
