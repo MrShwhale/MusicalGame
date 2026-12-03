@@ -24,6 +24,8 @@ let uniqueLists;
 let currentLine;
 let currentLength;
 let stats;
+let bannerThemeUpdateId = 0;
+const exposedThemeVariables = new Set();
 
 // Returns a random int on the interval [0, max)
 function getRandomInt(max) {
@@ -169,6 +171,11 @@ function addAlbumToHolder(album) {
 function setHeaderImage() {
   const header = document.getElementById("musical-banner");
   const visibleAlbums = getVisibleAlbums();
+  const updateId = ++bannerThemeUpdateId;
+  for (const name of exposedThemeVariables) {
+    document.documentElement.style.removeProperty(name);
+  }
+  exposedThemeVariables.clear();
   header.replaceChildren();
   header.style.setProperty("--banner-count", visibleAlbums.length);
   header.setAttribute(
@@ -176,6 +183,7 @@ function setHeaderImage() {
     visibleAlbums.map((album) => album.name).join(", "),
   );
 
+  const banners = [];
   for (const album of visibleAlbums) {
     const banner = document.createElement("img");
     banner.setAttribute("alt", album.name);
@@ -184,7 +192,108 @@ function setHeaderImage() {
       `assets/${album.name.replace(/\W/g, "")}_header.jpg`,
     );
     header.appendChild(banner);
+    banners.push(banner);
   }
+
+  loadBannerThemes(visibleAlbums, banners, updateId);
+}
+
+async function loadBannerThemes(visibleAlbums, banners, updateId) {
+  try {
+    const [styleResponse, ...themeResponses] = await Promise.all([
+      fetch("css/style.css"),
+      ...visibleAlbums.map((album) =>
+        fetch(`css/${album.name.replace(/\W/g, "")}.css`),
+      ),
+    ]);
+    if (!styleResponse.ok) {
+      throw new Error(`Could not load style.css: ${styleResponse.status}`);
+    }
+    const failedTheme = themeResponses.find((response) => !response.ok);
+    if (failedTheme) {
+      throw new Error(`Could not load an album theme: ${failedTheme.status}`);
+    }
+
+    const [style, ...themes] = await Promise.all([
+      styleResponse.text(),
+      ...themeResponses.map((response) => response.text()),
+    ]);
+    if (updateId !== bannerThemeUpdateId) return;
+
+    const themeMaps = themes.map((theme) => {
+      const variables = new Map();
+      for (const match of theme.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) {
+        variables.set(match[1], match[2].trim());
+      }
+      return variables;
+    });
+    const usedVariables = new Set(
+      [...style.matchAll(/var\(\s*--([\w-]+)/g)].map((match) =>
+        match[1].replace(/^solid-/, ""),
+      ),
+    );
+
+    // CSS gradients work as images, not as `color` or `border-color`; retain
+    // a solid companion value for those properties while exposing gradients
+    // under the material variable names.
+    const solidOnlyVariables = new Set([
+      "on_background-light",
+      "on_primary-light",
+      "on_surface-light",
+      "on_secondary-light",
+      "outline-light",
+    ]);
+    for (const name of usedVariables) {
+      const values = themeMaps
+        .map((variables) => variables.get(name))
+        .filter(Boolean);
+      if (!values.length) continue;
+      const gradient = makeThemeGradient(values);
+      document.documentElement.style.setProperty(`--${name}`, gradient);
+      exposedThemeVariables.add(`--${name}`);
+
+      if (solidOnlyVariables.has(name)) {
+        document.documentElement.style.setProperty(`--solid-${name}`, values[0]);
+        exposedThemeVariables.add(`--solid-${name}`);
+      }
+    }
+
+    visibleAlbums.forEach((album, index) => {
+      const banner = banners[index];
+      if (!banner) return;
+      const variables = themeMaps[index];
+      const slug = album.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      for (const [name, value] of variables) {
+        const scopedName = `--${slug}-${name}`;
+        document.documentElement.style.setProperty(scopedName, value);
+        exposedThemeVariables.add(scopedName);
+        banner.style.setProperty(`--${name}`, value);
+      }
+    });
+  } catch (error) {
+    console.error("Unable to load selected album themes", error);
+  }
+}
+
+function makeThemeGradient(colors) {
+  if (colors.length === 1) {
+    return `linear-gradient(90deg, ${colors[0]}, ${colors[0]})`;
+  }
+
+  const seamHalfWidth = 2;
+  const stops = [`${colors[0]} 0%`];
+  for (let index = 1; index < colors.length; index++) {
+    const boundary = (index / colors.length) * 100;
+    stops.push(
+      `${colors[index - 1]} ${boundary - seamHalfWidth}%`,
+      `${colors[index]} ${boundary + seamHalfWidth}%`,
+    );
+  }
+  stops.push(`${colors[colors.length - 1]} 100%`);
+  return `linear-gradient(90deg, ${stops.join(", ")})`;
 }
 
 // Pick a new valid line starter
@@ -309,14 +418,6 @@ function setAlbums(names, lengths) {
   generateUniques();
   pickNewLine();
   printSettings();
-  updateTheme();
-}
-
-function updateTheme() {
-  // For now, just use the first one
-  let name = `${albumsInRotation[0].name.replace(/\W/g, "")}.css`
-  console.log(name);
-  document.getElementById("var-sheet").href = `css/${name}`;
 }
 
 // Reads a shared game configuration from the URL, if one is present

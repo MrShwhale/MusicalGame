@@ -13,6 +13,15 @@ if [[ ! -f $input ]]; then
   exit 1
 fi
 
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+style_file="$script_dir/public/css/style.css"
+used_roles=$(
+  rg -o 'var\(\s*--[[:alnum:]_-]+' "$style_file" \
+    | sed -E 's/.*--//; s/^solid-//; s/-(light|dark)$//' \
+    | sort -u \
+    | paste -sd, -
+)
+
 output="${input%_*}.css"
 matugen_output=$(matugen image "$input" --dry-run --show-colors)
 
@@ -21,10 +30,18 @@ trap 'rm -f "$temporary_output"' EXIT
 
 {
   printf ':root {\n'
-  awk -F '│' '
+  awk -F '│' -v used_roles="$used_roles" '
     function trim(value) {
       gsub(/^[[:space:]]+|[[:space:]]+$/, "", value)
       return value
+    }
+
+    function is_used(name, roles, count, i) {
+      count = split(used_roles, roles, ",")
+      for (i = 1; i <= count; i++) {
+        if (roles[i] == name) return 1
+      }
+      return 0
     }
 
     function color(value) {
@@ -38,7 +55,7 @@ trap 'rm -f "$temporary_output"' EXIT
       light = color($3)
       dark = color($5)
 
-      if (name != "" && light ~ /^#[0-9A-Fa-f]{6}$/ && dark ~ /^#[0-9A-Fa-f]{6}$/ && !seen[name]++) {
+      if (is_used(name) && light ~ /^#[0-9A-Fa-f]{6}$/ && dark ~ /^#[0-9A-Fa-f]{6}$/ && !seen[name]++) {
         printf "  --%s-light: %s;\n", name, light
         printf "  --%s-dark: %s;\n", name, dark
       }

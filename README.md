@@ -18,6 +18,9 @@ Character names should be on lines formatted as such`[<name>]`.
 4. Add the musical header to `public/assets`. It should be named as it appears in `albumSources`, with any non-word characters (\W) being removed.
 5. Run `./matugen_css <image file>`. Make any adjustments you feel you need to.
 
+# Musical theme variables
+Theme variables for each currently displayed banner are available globally with the musical name prefixed, for example `var(--hamilton-primary-light)` or `var(--the-mad-ones-background-light)`. The original Material variable names (such as `--primary-light`) are also scoped to that banner image, so they can be used in `#musical-banner img` styling without collisions.
+
 # GitHub Pages
 The site is deployed automatically by `.github/workflows/pages.yml` whenever changes are pushed to `main`.
 
