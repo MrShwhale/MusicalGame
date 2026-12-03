@@ -299,11 +299,8 @@ main {
     border: 0;
     border-radius: 10px;
     padding: 0.5em;
-    background-image: var(--secondary-light);
-    background-size: 100vw 100vh;
-    background-repeat: no-repeat;
-    background-position-x: 0vw;
-    background-attachment: fixed;
+    backdrop-filter: saturate(1000%) brightness(60%);
+    background-color: transparent;
     font-size: var(--bubble-font-size);
     font-weight: bold;
     text-align: center;
@@ -311,7 +308,7 @@ main {
 }
 
 .song-bank button:hover {
-    transform: scale(1.2);
+    transform: scale(1.1);
     box-shadow: 0px 8px 10px 1px rgba(0, 0, 0, 0.2);
 }
 
