@@ -44,9 +44,7 @@ Marking songs as "probably" or "probably not"
 # Improvements for style
 - Change inc/dec icons to google material ones
 - Change background color of empty musical number selectors
-- Remove checkboxes
 - Add dark mode (in top right)
 - Single stats/settings reveal in top right
 - Sticky header? If you add setting stuff to it
 - Fix buttons not having any proper coloring
-- Fix contrast on buttons/ text

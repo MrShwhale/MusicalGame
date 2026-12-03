@@ -241,6 +241,7 @@ async function loadBannerThemes(visibleAlbums, banners, updateId) {
       "on_primary-light",
       "on_surface-light",
       "on_secondary-light",
+      "on_tertiary-light",
       "outline-light",
     ]);
     for (const name of usedVariables) {
@@ -471,13 +472,13 @@ function writeUrlSettings(names, lengths) {
 // Set the global variables based on the settings HTML
 function updateSettings() {
   const albums = [];
-  let lengths = [];
+  const lengths = [];
   for (const child of document.getElementById("album-settings").children) {
-    if (child.firstChild.checked) {
-      // This manual indexing *might* be terrible
-      albums.push(child.children[1].innerHTML);
-      lengths.push(child.children[3].value);
-    }
+    const wordCount = child.querySelector('input[type="number"]');
+    if (wordCount.value.trim() === "") continue;
+
+    albums.push(child.dataset.album);
+    lengths.push(Number(wordCount.value));
   }
 
   // TODO add visual indicator here instead of undoing
@@ -486,20 +487,7 @@ function updateSettings() {
     return;
   }
 
-  try {
-    lengths = lengths.map((val) => {
-      return parseInt(val);
-    });
-  } catch {
-    printSettings();
-    return;
-  }
-
-  if (
-    !lengths.every((value) => {
-      return value > 0;
-    })
-  ) {
+  if (!lengths.every((value) => Number.isInteger(value) && value > 0)) {
     printSettings();
     return;
   }
@@ -524,9 +512,7 @@ function printSettings() {
   for (const album of albumOptions) {
     const holder = document.createElement("div");
     holder.classList.add("musical-setting");
-
-    const enable = document.createElement("input");
-    enable.setAttribute("type", "checkbox");
+    holder.dataset.album = album;
 
     const title = document.createElement("span");
     title.innerHTML = album;
@@ -535,6 +521,12 @@ function printSettings() {
     wordCount.setAttribute("type", "number");
     wordCount.setAttribute("min", "1");
     wordCount.setAttribute("step", "1");
+    wordCount.setAttribute("aria-label", `${album} starting word count`);
+
+    const updateFilledStyle = () => {
+      holder.classList.toggle("filled", wordCount.value.trim() !== "");
+    };
+    wordCount.addEventListener("input", updateFilledStyle);
 
     const upButton = document.createElement("button");
     upButton.setAttribute("type", "button");
@@ -551,26 +543,26 @@ function printSettings() {
 
     upButton.addEventListener("click", () => {
       wordCount.value = Math.max(1, Number(wordCount.value || 0) + 1);
-      enable.checked = true;
+      updateFilledStyle();
     });
+
     downButton.addEventListener("click", () => {
       wordCount.value = Math.max(0, Number(wordCount.value || 1) - 1);
       if (wordCount.value <= 0) {
-        enable.checked = false;
         wordCount.value = "";
       }
+      updateFilledStyle();
     });
 
     if (album in namesToNumbers) {
-      enable.checked = true;
       wordCount.value = namesToNumbers[album];
     }
+    updateFilledStyle();
 
-    holder.appendChild(enable);
-    holder.appendChild(title);
-    holder.appendChild(upButton);
-    holder.appendChild(wordCount);
     holder.appendChild(downButton);
+    holder.appendChild(wordCount);
+    holder.appendChild(upButton);
+    holder.appendChild(title);
 
     container.appendChild(holder);
   }

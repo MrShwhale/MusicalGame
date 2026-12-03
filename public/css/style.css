@@ -117,13 +117,16 @@ h1, h2 {
 
 .musical-setting {
     display: flex;
+    align-items: center;
 }
 
 .musical-setting input[type=number] {
     width: 2em;
+    height: 2em;
     text-align: center;
     margin: 0.5em 0;
-    background-image: var(--outline-light);
+    color: var(--solid-on_secondary-light);
+    background-image: var(--secondary-light);
     background-size: 100vw 100vh;
     background-repeat: no-repeat;
     background-position-x: 0vw;
@@ -131,6 +134,20 @@ h1, h2 {
     border-style: solid;
     border-width: 1px 0px;
     border-radius: 0;
+    box-sizing: border-box;
+}
+
+.musical-setting.filled input[type=number] {
+    color: var(--solid-on_tertiary-light);
+    background-image: var(--tertiary-light);
+    background-size: 100vw 100vh;
+    background-repeat: no-repeat;
+    background-position-x: 0vw;
+    background-attachment: fixed;
+}
+
+input[type="number"]:focus-visible {
+  outline: none;
 }
 
 .changeCount {
@@ -138,19 +155,22 @@ h1, h2 {
     margin: 0.5em 0;
     padding: 0;
     width: 2em;
+    min-width: 2em;
+    height: 2em;
+    min-height: 2em;
     background-image: var(--surface_container-light);
-    background-image: url(../assets/up.png);
+    background-image: url(../assets/up.svg);
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
     border-color: var(--solid-outline-light);
     border-style: solid;
-    border-width: 1px 0px 1px 1px;
+    border-width: 1px 1px 1px 0px;
 }
 
 .changeCount.flipped {
-    background-image: url(../assets/down.png);
-    border-width: 1px 1px 1px 0px;
+    background-image: url(../assets/down.svg);
+    border-width: 1px 0px 1px 1px;
 }
 
 .settings-buttons {
