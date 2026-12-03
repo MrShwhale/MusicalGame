@@ -314,7 +314,7 @@ function setAlbums(names, lengths) {
 
 function updateTheme() {
   // For now, just use the first one
-  let name = `${albumsInRotation[0].name.replace(/\W/g, "")}_header.css`
+  let name = `${albumsInRotation[0].name.replace(/\W/g, "")}.css`
   console.log(name);
   document.getElementById("var-sheet").href = `css/${name}`;
 }

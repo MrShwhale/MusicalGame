@@ -13,7 +13,7 @@ if [[ ! -f $input ]]; then
   exit 1
 fi
 
-output="${input%.*}.css"
+output="${input%_*}.css"
 matugen_output=$(matugen image "$input" --dry-run --show-colors)
 
 temporary_output=$(mktemp "${output}.tmp.XXXXXX")
